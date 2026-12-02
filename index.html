@@ -200,11 +200,29 @@ ul{padding:0;list-style:none}
 .skill h3{font:600 18px var(--font)}
 .skill p{color:var(--muted);font-size:15px}
 .skill .meta{margin-top:auto}
-.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cert{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
 .cert .logo-b{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;font:800 14px var(--font);background:var(--bg-2);border:1px solid var(--line)}
-.cert b{display:block;font-weight:600}
+.cert b{display:block;font-weight:600;line-height:1.35}
 .cert span{color:var(--muted);font-size:14px}
+.cert a{color:var(--accent);font-size:13px;font-weight:600}
+.cert.star{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(160deg,var(--accent-soft),var(--bg) 70%)}
+.cert-group + .cert-group{margin-top:44px}
+.cert-group h3{font:600 13px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+
+/* game card + small projects */
+.card .media.shot{padding:0;align-items:stretch;background:#05070B}
+.card .media.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:16px;left:16px;background:#F5C451;color:#1A1405;font:700 13px var(--font);padding:6px 12px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:8px}
+.links .link{margin-top:0;padding-top:0}
+.cam{position:relative;width:86%;height:230px;background:#0E1116;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,17,21,.45)}
+.cam svg{width:100%;height:100%;display:block}
+.cam .hud{position:absolute;left:12px;top:12px;display:grid;gap:6px;font:600 11px var(--font)}
+.cam .hud span{background:rgba(255,255,255,.1);color:#E9ECF2;padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.cam .hud span.w{background:rgba(240,160,75,.9);color:#1A1405}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+.mini .card .body{padding:28px 32px}
 
 /* contact */
 .contact{background:var(--dark);color:var(--dark-fg)}
@@ -236,7 +254,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   .portrait{justify-self:start;max-width:340px}
   .feature{grid-template-columns:1fr}
   .feature .media{padding:32px 0 0 32px}
-  .skill-grid,.certs{grid-template-columns:1fr 1fr}
+  .skill-grid,.certs,.mini{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr}
   .stat:nth-child(3){padding-left:0;border-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
@@ -248,7 +266,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   .mobile-menu a{padding:12px 0;font:500 17px var(--font);border-bottom:1px solid var(--line)}
   .section{padding-block:80px}
   .hero{padding-block:48px 64px}
-  .grid,.skill-grid,.certs{grid-template-columns:1fr}
+  .grid,.skill-grid,.certs,.mini{grid-template-columns:1fr}
   .feature .info{padding:28px}
   .card .body{padding:24px}
   .elele{grid-template-columns:1fr;height:300px}
@@ -271,6 +289,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       <a href="#projeler">Projeler</a>
       <a href="#hakkimda">Hakkımda</a>
       <a href="#yetenekler">Yetenekler</a>
+      <a href="#sertifikalar">Sertifikalar</a>
     </div>
     <a class="btn btn-primary" href="#iletisim">İletişime geç</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false">
@@ -278,7 +297,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     </button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#projeler">Projeler</a><a href="#hakkimda">Hakkımda</a><a href="#yetenekler">Yetenekler</a><a href="#iletisim">İletişim</a>
+    <a href="#projeler">Projeler</a><a href="#hakkimda">Hakkımda</a><a href="#yetenekler">Yetenekler</a><a href="#sertifikalar">Sertifikalar</a><a href="#iletisim">İletişim</a>
   </div>
 </nav>
 
@@ -288,7 +307,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       <div>
         <span class="status"><span class="dot"></span>Staj fırsatlarına açığım</span>
         <h1>Veriyle çalışan, <span class="hl">gerçek bir işe yarayan</span> yazılımlar geliştiriyorum.</h1>
-        <p class="lead">Ben Nazife. İstanbul Nişantaşı Üniversitesi'nde Bilgisayar Mühendisliği okuyorum. Web uygulamaları, veri analizi ve makine öğrenmesi üzerine projeler üretiyorum. En son, deprem sonrası yardım taleplerini en yakın gönüllüye ulaştıran El-Ele'yi yaptım.</p>
+        <p class="lead">Ben Nazife. İstanbul Nişantaşı Üniversitesi'nde Bilgisayar Mühendisliği okuyorum. Web ve mobil uygulamalar, oyunlar, veri analizi ve yapay zekâ üzerine projeler üretiyorum. Afet anında yardım taleplerini en yakın gönüllüye ulaştıran El-Ele'nin mobil uygulaması Google Play'de; iklim temalı oyunum Son Fener ise GameUp Türkiye Games for Climate Game Jam'de ilk 10'a girdi.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#projeler">Projelerimi incele
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -301,8 +320,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
         </div>
       </div>
       <div class="portrait">
-        <div class="initials" aria-hidden="true">NF</div>
-        <img src="foto.jpg" alt="Nazife Fidanol" onerror="this.remove()">
+        <img src="foto.jpg" alt="Nazife Fidanol" style="object-position:50% 30%">
         <div class="tag">
           <div><b>Bilgisayar Mühendisliği</b><span>Nişantaşı Üniversitesi · 2027</span></div>
           <span class="uni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
@@ -311,10 +329,10 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     </div>
 
     <div class="stats">
-      <div class="stat"><b>5</b><span>Tamamlanan proje</span></div>
-      <div class="stat"><b>%92</b><span>Tahmin modeli doğruluğu</span></div>
+      <div class="stat"><b>9</b><span>Tamamlanan proje</span></div>
+      <div class="stat"><b>12</b><span>Sertifika (NVIDIA, Turkcell, HP dahil)</span></div>
+      <div class="stat"><b>İlk 10</b><span>GameUp Türkiye Game Jam</span></div>
       <div class="stat"><b>50+</b><span>Katılımcılı teknik atölyeler</span></div>
-      <div class="stat"><b>3</b><span>Sertifika (NVIDIA dahil)</span></div>
     </div>
   </div>
 </header>
@@ -329,17 +347,21 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 
     <article class="feature reveal">
       <div class="info">
-        <div class="meta"><span class="chip year">2026</span><span class="chip">Web uygulaması</span><span class="chip">Canlıda</span></div>
+        <div class="meta"><span class="chip year">2026</span><span class="chip">Web + mobil</span><span class="chip">Google Play'de</span></div>
         <h3>El-Ele</h3>
-        <p class="desc">Afet anında depremzedeleri yakındaki gönüllülerle gerçek zamanlı eşleştiren acil durum müdahale platformu.</p>
+        <p class="desc">Afet anında depremzedeleri yakındaki gönüllülerle gerçek zamanlı eşleştiren acil durum müdahale platformu. Web sitesi ve Google Play'de yayında olan mobil uygulamasıyla.</p>
         <ul class="points">
-          <li>Kurtarma, su, ilaç ve ulaşım için tek dokunuşla yardım talebi</li>
-          <li>Mesafe ve talep türüne göre en yakın gönüllüyü bulan otomatik sevk motoru</li>
-          <li>GPS tabanlı konum takibi ve yakınlık tabanlı eşleştirme algoritması</li>
+          <li>Kurtarma, su, ilaç ve ulaşım için tek dokunuşla yardım talebi; yapay zekâ ile aciliyet analizi</li>
+          <li>Mesafe ve talep türüne göre en yakın gönüllüyü bulan eşleştirme, harita ve bildirimler</li>
+          <li>Mobilde deprem bildirimleri, afet modu, fener ve düdük gibi acil durum araçları</li>
         </ul>
-        <div class="meta"><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Geolocation API</span><span class="chip">Vercel</span></div>
-        <a class="link" href="https://el-ele.vercel.app" target="_blank" rel="noopener">Canlı siteyi ziyaret et
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <div class="meta"><span class="chip">Next.js</span><span class="chip">React Native (Expo)</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div>
+        <div class="links">
+          <a class="link" href="https://el-ele.vercel.app" target="_blank" rel="noopener">Canlı site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="link" href="https://github.com/nazife-fdnl/el-ele" target="_blank" rel="noopener">GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
       </div>
       <div class="media" aria-hidden="true">
         <div class="window">
@@ -378,6 +400,57 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 
     <div class="grid">
       <article class="card reveal">
+        <div class="media shot">
+          <img src="son-fener.jpg" alt="Son Fener oyunundan bir an: deniz feneri ışığını fırtınalı denizdeki gemilere tutuyor" loading="lazy">
+          <span class="badge">★ Game Jam İlk 10</span>
+        </div>
+        <div class="body">
+          <div class="meta"><span class="chip year">2026</span><span class="chip">Oyun</span><span class="chip">Tarayıcıda oynanır</span></div>
+          <h3>Son Fener</h3>
+          <p>İklim değişikliği ve okyanuslar temalı eğitici oyun. Sahildeki son deniz fenerisin: ışığını gemilere tutup limana ulaştırıyor, tankerlerin kayalara çarpıp denizi kirletmesini engelliyorsun; flaş, yanındaki rüzgâr türbininden şarj oluyor. HP Türkiye ve UNDP ICPSD iş birliğiyle düzenlenen GameUp Türkiye Games for Climate Game Jam'de en başarılı 10 proje arasına girdi.</p>
+          <div class="meta"><span class="chip">Godot 4</span><span class="chip">GDScript</span><span class="chip">Shader</span><span class="chip">HTML5</span></div>
+          <div class="links">
+            <a class="link" href="https://nazife-fdnl.github.io/son-fener-web/" target="_blank" rel="noopener">Tarayıcıda oyna
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="link" href="https://github.com/nazife-fdnl/son-fener" target="_blank" rel="noopener">GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="media" aria-hidden="true" style="background:linear-gradient(170deg,#E6F4EE,var(--bg-2))">
+          <div class="cam">
+            <svg viewBox="0 0 340 230" preserveAspectRatio="xMidYMid slice">
+              <rect width="340" height="230" fill="#141821"/>
+              <path d="M70 230 C80 175 120 160 170 160 S260 175 270 230Z" fill="#232937"/>
+              <ellipse cx="170" cy="100" rx="44" ry="54" fill="#2B3242"/>
+              <g stroke="#3FBF86" stroke-width="1.5" fill="none" opacity=".9">
+                <path d="M120 182 L170 165 L220 182"/><path d="M170 120 L170 165"/>
+              </g>
+              <g fill="#3FBF86"><circle cx="120" cy="182" r="4"/><circle cx="220" cy="182" r="4"/><circle cx="170" cy="165" r="3"/></g>
+              <g fill="#8EA3FF" opacity=".95">
+                <circle cx="152" cy="92" r="2.4"/><circle cx="188" cy="92" r="2.4"/><circle cx="170" cy="110" r="2.2"/><circle cx="160" cy="128" r="2"/><circle cx="170" cy="131" r="2"/><circle cx="180" cy="128" r="2"/>
+                <circle cx="134" cy="84" r="1.6"/><circle cx="206" cy="84" r="1.6"/><circle cx="138" cy="116" r="1.6"/><circle cx="202" cy="116" r="1.6"/><circle cx="150" cy="142" r="1.6"/><circle cx="190" cy="142" r="1.6"/><circle cx="170" cy="152" r="1.6"/><circle cx="170" cy="52" r="1.6"/>
+              </g>
+              <rect x="112" y="40" width="116" height="126" rx="10" fill="none" stroke="#8EA3FF" stroke-opacity=".5" stroke-dasharray="4 4"/>
+            </svg>
+            <div class="hud"><span>Ekran başında · 42 dk</span><span>Göz kırpma · 14/dk</span><span class="w">Dik otur!</span></div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta"><span class="chip year">2026</span><span class="chip">Bilgisayarlı görü</span></div>
+          <h3>Kamera Uygulamaları</h3>
+          <p>Laptop kamerasıyla çalışan beş Python uygulaması: duruşu, ekrana yakınlığı ve göz kırpmayı izleyip uyaran Masa Başı Sağlık Asistanı; çocuklara eşya öğreten "Bu Ne?"; el işaretleriyle bilgisayar kumandası; parmakla havada çizim; ve sadece yüzle oynanan Kafa Oyunları.</p>
+          <div class="meta"><span class="chip">Python</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span></div>
+          <div class="links">
+            <a class="link" href="https://github.com/nazife-fdnl/kamera-uygulamalari" target="_blank" rel="noopener">GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
         <div class="media" aria-hidden="true" style="background:linear-gradient(170deg,var(--accent-soft),var(--bg-2))">
           <div class="phone back"><div class="notch"></div><h6>Sertifikalarım</h6><span class="sub">3 tamamlandı</span>
             <div class="course"><div class="t">NVIDIA YZ <span>✓</span></div></div><div class="course"><div class="t">Veri Analizi <span>✓</span></div></div></div>
@@ -392,19 +465,23 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
           <h3>SkillUp</h3>
           <p>Kişisel öğrenme ve sertifika takibi için mobil uygulama. Figma ve HTML/CSS ile prototipledim, OOP tabanlı bileşen mimarisi kurdum ve kullanıcı testlerinden gelen geri bildirimlerle arayüzü sprint sprint geliştirdim.</p>
           <div class="meta"><span class="chip">Figma</span><span class="chip">HTML/CSS</span><span class="chip">Kullanıcı testi</span></div>
+          <div class="links">
+            <a class="link" href="https://github.com/nazife-fdnl/skillup-demo" target="_blank" rel="noopener">GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
         </div>
       </article>
 
       <article class="card reveal">
         <div class="media" aria-hidden="true">
           <div class="window">
-            <div class="bar"><i></i><i></i><i></i><span class="url">deskora.com/urunler</span></div>
+            <div class="bar"><i></i><i></i><i></i><span class="url">localhost:3000/urunler</span></div>
             <div class="shop">
-              <div class="top">Deskora<div class="filters"><span class="on">Masalar</span><span>Sandalyeler</span><span>Aydınlatma</span></div></div>
+              <div class="top">Deskora<div class="filters"><span class="on">Standlar</span><span>Kablo</span><span>Ergonomi</span></div></div>
               <div class="products">
-                <div class="prod"><div class="img" style="background:#E9E3D8"><svg viewBox="0 0 80 40"><rect x="4" y="8" width="72" height="5" rx="2" fill="#8A6A4A"/><rect x="10" y="13" width="3" height="25" fill="#3A3A3A"/><rect x="67" y="13" width="3" height="25" fill="#3A3A3A"/></svg></div><div class="cap"><b>Meşe Masa</b><span>₺8.400</span></div></div>
-                <div class="prod"><div class="img" style="background:#DCE4E8"><svg viewBox="0 0 80 40"><rect x="4" y="6" width="72" height="5" rx="2" fill="#F4F4F4" stroke="#bbb"/><rect x="36" y="11" width="8" height="22" fill="#555"/><rect x="22" y="33" width="36" height="4" rx="2" fill="#555"/></svg></div><div class="cap"><b>Ayarlı Masa</b><span>₺12.900</span></div></div>
-                <div class="prod"><div class="img" style="background:#E6E1EC"><svg viewBox="0 0 80 40"><rect x="8" y="10" width="64" height="5" rx="2" fill="#2E2E2E"/><path d="M14 15 L20 38 M66 15 L60 38" stroke="#2E2E2E" stroke-width="3"/></svg></div><div class="cap"><b>Minimal</b><span>₺5.250</span></div></div>
+                <div class="prod"><div class="img" style="background:#E3E6EA"><svg viewBox="0 0 80 40"><path d="M14 34 L58 14" stroke="#9AA3AE" stroke-width="4" stroke-linecap="round"/><rect x="10" y="34" width="44" height="3" rx="1.5" fill="#6B737E"/><rect x="40" y="6" width="34" height="4" rx="2" fill="#C9CED5" transform="rotate(-24 57 8)"/></svg></div><div class="cap"><b>ProLift</b><span>₺849</span></div></div>
+                <div class="prod"><div class="img" style="background:#ECE6D8"><svg viewBox="0 0 80 40"><rect x="14" y="8" width="52" height="5" rx="2.5" fill="#2E2E2E"/><path d="M18 13 L62 13 L54 32 L26 32Z" fill="#F5D98B" opacity=".6"/><rect x="30" y="32" width="20" height="5" rx="1" fill="#555"/></svg></div><div class="cap"><b>LumiBar</b><span>₺799</span></div></div>
+                <div class="prod"><div class="img" style="background:#E0E8E2"><svg viewBox="0 0 80 40"><rect x="14" y="14" width="52" height="22" rx="5" fill="#F4F4F4" stroke="#AAB3AC"/><rect x="24" y="10" width="32" height="6" rx="3" fill="#AAB3AC"/><path d="M8 30 C12 24 14 34 14 28 M66 28 C68 34 72 24 74 30" stroke="#555" stroke-width="2" fill="none"/></svg></div><div class="cap"><b>CableBox</b><span>₺449</span></div></div>
               </div>
             </div>
           </div>
@@ -412,8 +489,8 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
         <div class="body">
           <div class="meta"><span class="chip year">2026</span><span class="chip">E-ticaret</span></div>
           <h3>Deskora</h3>
-          <p>Kişiselleştirilebilir ofis mobilyası satan bir e-ticaret platformu. PostgreSQL veri modelini, kullanıcı akışlarını ve ürün kataloğu mimarisini tasarladım; pazar analizi ve finansal projeksiyonlarla fizibilite raporunu hazırladım.</p>
-          <div class="meta"><span class="chip">PostgreSQL</span><span class="chip">Veri modelleme</span><span class="chip">SDLC</span></div>
+          <p>Çalışma alanı aksesuarları satan bir e-ticaret sitesi. Ürün kataloğu, sepet ve sipariş, e-bülten, yapay zekâ destekli ürün önerisi ve yönetim panelini Node.js ve Express ile geliştirdim; pazar analizi ve finansal projeksiyonlarla fizibilite raporunu hazırladım.</p>
+          <div class="meta"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span><span class="chip">Gemini API</span></div>
         </div>
       </article>
 
@@ -463,6 +540,33 @@ model.fit(X_train, y_train)</code></div>
         </div>
       </article>
     </div>
+
+    <div class="mini">
+      <article class="card reveal">
+        <div class="body">
+          <div class="meta"><span class="chip year">2026</span><span class="chip">Tasarım kalıpları</span></div>
+          <h3>Etkinlik Bilet Sistemi</h3>
+          <p>Etkinlik bilet satış ve rezervasyon sistemi. Factory Method, Composite, Decorator, Strategy ve State tasarım kalıplarıyla kurgulanmış, testleriyle birlikte nesne yönelimli bir Python uygulaması.</p>
+          <div class="meta"><span class="chip">Python</span><span class="chip">OOP</span><span class="chip">Tasarım kalıpları</span><span class="chip">Birim testleri</span></div>
+          <div class="links">
+            <a class="link" href="https://github.com/nazife-fdnl/bilet-sistemi" target="_blank" rel="noopener">GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="body">
+          <div class="meta"><span class="chip year">2025</span><span class="chip">İşletim sistemleri</span></div>
+          <h3>CPU Zamanlama Simülatörü</h3>
+          <p>FCFS, SJF, öncelik tabanlı (kesintili ve kesintisiz) ve Round Robin algoritmalarını aynı süreç kümeleri üzerinde çalıştırıp bekleme ve tamamlanma sürelerini, throughput'u ve CPU verimliliğini karşılaştıran simülasyon.</p>
+          <div class="meta"><span class="chip">Python</span><span class="chip">Algoritmalar</span><span class="chip">CSV</span></div>
+          <div class="links">
+            <a class="link" href="https://github.com/nazife-fdnl/IsletimSistemleri_Odev" target="_blank" rel="noopener">GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -473,7 +577,7 @@ model.fit(X_train, y_train)</code></div>
         <span class="eyebrow">Hakkımda</span>
         <div class="about-text" style="margin-top:20px">
           <p>Kod yazmayı en çok, sonunda birinin hayatını kolaylaştıran bir şey çıktığında seviyorum.</p>
-          <p>2023'ten beri İstanbul Nişantaşı Üniversitesi'nde Bilgisayar Mühendisliği okuyorum. Derslerde öğrendiğim yapay zekâ, veri yapıları ve veritabanı konularını kendi projelerime taşıyorum: bir afet platformu, bir tahmin modeli, bir e-ticaret sistemi.</p>
+          <p>2023'ten beri İstanbul Nişantaşı Üniversitesi'nde Bilgisayar Mühendisliği okuyorum. Derslerde öğrendiğim yapay zekâ, veri yapıları ve veritabanı konularını kendi projelerime taşıyorum: bir afet yardımlaşma platformu ve mobil uygulaması, iklim temalı bir oyun, kamerayla çalışan yapay zekâ uygulamaları, bir tahmin modeli, bir e-ticaret sistemi.</p>
           <p>Okul dışında Açık Kaynak ve Yazılım Kulübü'nün yönetim kurulundayım. Git ve yazılım geliştirme süreçleri üzerine atölyeler düzenliyor, ekiplerin birlikte çalışmasını organize ediyorum.</p>
           <p>Şu an yapay zekâ ve veri odaklı bir ekipte staj yapmak, gerçek ürünlerde çalışarak öğrenmek istiyorum.</p>
         </div>
@@ -509,9 +613,9 @@ model.fit(X_train, y_train)</code></div>
     <div class="skill-grid">
       <div class="skill reveal">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M12 18h4"/></svg></span>
-        <h3>Web geliştirme</h3>
-        <p>Responsive arayüzler, tarayıcı API'leri ve Vercel üzerinde yayına alma.</p>
-        <div class="meta"><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Node.js</span><span class="chip">Vercel</span></div>
+        <h3>Web ve mobil geliştirme</h3>
+        <p>Responsive arayüzler, mobil uygulamalar, backend servisleri ve yayına alma.</p>
+        <div class="meta"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React Native</span><span class="chip">Node.js</span><span class="chip">Vercel</span></div>
       </div>
       <div class="skill reveal">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
@@ -529,7 +633,7 @@ model.fit(X_train, y_train)</code></div>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
         <h3>Veritabanı</h3>
         <p>İlişkisel şema tasarımı ve SQL ile veri modelleme.</p>
-        <div class="meta"><span class="chip">SQL</span><span class="chip">PostgreSQL</span></div>
+        <div class="meta"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">SQLite</span></div>
       </div>
       <div class="skill reveal">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3Z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
@@ -541,14 +645,47 @@ model.fit(X_train, y_train)</code></div>
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 4-9.5 5"/></svg></span>
         <h3>Araçlar ve süreç</h3>
         <p>Sürüm kontrolü, OOP ve yazılım geliştirme yaşam döngüsü.</p>
-        <div class="meta"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">SDLC</span></div>
+        <div class="meta"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Godot</span><span class="chip">SDLC</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sertifikalar">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Sertifikalar</span><h2>Başarılar ve belgeler</h2></div>
+      <p>Yarışmalar, eğitim programları ve sektör iş birlikli staj deneyimi modüllerinden aldığım 12 sertifika.</p>
+    </div>
+
+    <div class="cert-group">
+      <h3>Yarışma ve oyun geliştirme · GameUp Türkiye</h3>
+      <div class="certs">
+        <div class="cert star reveal"><span class="logo-b" style="color:#B8860B">★10</span><div><b>Başarı Sertifikası: İlk 10</b><span>Games for Climate Game Jam · HP Türkiye & UNDP ICPSD · Kasım 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#0B5ED7">GU</span><div><b>Katılım Sertifikası</b><span>Games for Climate Game Jam · HP Türkiye & UNDP ICPSD · Kasım 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#0B5ED7">GU</span><div><b>Yapay Zekâyla Oyun Geliştirme Eğitimi</b><span>GameUp Türkiye · 12 ders · Kasım 2026</span><br><a href="https://gameupturkiye.com/sertifika/GU-HP5MR-VWGBV" target="_blank" rel="noopener">Doğrula ↗</a></div></div>
       </div>
     </div>
 
-    <div class="certs">
-      <div class="cert reveal"><span class="logo-b" style="color:#76B900">NV</span><div><b>Yapay Zekâya Giriş</b><span>NVIDIA · 2026</span></div></div>
-      <div class="cert reveal"><span class="logo-b">LR</span><div><b>Veri Analizi</b><span>LemonRocks · 2026</span></div></div>
-      <div class="cert reveal"><span class="logo-b">EA</span><div><b>Mobil Uygulama Geliştirme</b><span>Easyapp · 2026</span></div></div>
+    <div class="cert-group">
+      <h3>Turkcell Geleceği Yazanlar</h3>
+      <div class="certs">
+        <div class="cert reveal"><span class="logo-b" style="color:#1E5BC6">PY</span><div><b>Python Programlama 101</b><span>Turkcell Geleceği Yazanlar · Kasım 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#1E5BC6">PY</span><div><b>Python Programlama 201</b><span>Turkcell Geleceği Yazanlar · Kasım 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#1E5BC6">PE</span><div><b>Prompt Mühendisliği</b><span>Turkcell Geleceği Yazanlar · Kasım 2026</span></div></div>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <h3>Online staj deneyimi modülleri · İş'te Yapay Zeka</h3>
+      <div class="certs">
+        <div class="cert reveal"><span class="logo-b" style="color:#76B900">NV</span><div><b>NVIDIA ile Yapay Zekâya Giriş</b><span>NVIDIA · Haziran 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#4CAF50">LR</span><div><b>Veri Analizi</b><span>LemonRocks · Haziran 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#1C8FD1">EA</span><div><b>Mobil Geliştirme</b><span>Easyapp · Haziran 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#C8102E">TK</span><div><b>Dijital Pazarlama</b><span>Türk Hava Yolları · Haziran 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#E2562B">AG</span><div><b>Girişimcilik ve Finansal Teknolojiler</b><span>Albaraka Garaj · Haziran 2026</span></div></div>
+        <div class="cert reveal"><span class="logo-b" style="color:#D9A400">EN</span><div><b>Enerji ve Sürdürülebilirlik (İVME Programı)</b><span>Enerjisa · Haziran 2026</span></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -569,6 +706,7 @@ model.fit(X_train, y_train)</code></div>
         <a href="https://linkedin.com/in/nazife-fidanol-6a28662b1" target="_blank" rel="noopener">LinkedIn <span>/in/nazife-fidanol</span></a>
         <a href="https://github.com/nazife-fdnl" target="_blank" rel="noopener">GitHub <span>@nazife-fdnl</span></a>
         <a href="https://el-ele.vercel.app" target="_blank" rel="noopener">El-Ele <span>el-ele.vercel.app</span></a>
+        <a href="https://nazife-fdnl.github.io/son-fener-web/" target="_blank" rel="noopener">Son Fener <span>tarayıcıda oyna</span></a>
       </div>
     </div>
   </div>
